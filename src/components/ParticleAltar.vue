@@ -62,10 +62,10 @@ function sampleShape(shape: string, w: number, h: number): Array<[number, number
   g.textAlign = 'center'
   g.textBaseline = 'middle'
   if ([...shape].length > 1) {
-    g.font = `118px "ZCOOL KuaiLe", "Microsoft YaHei", serif`
+    g.font = `118px "Noto Serif SC", "Songti SC", "SimSun", serif`
     g.fillText(shape, S / 2, S / 2)
   } else {
-    g.font = `230px "ZCOOL KuaiLe", "Microsoft YaHei", serif`
+    g.font = `230px "Noto Serif SC", "Songti SC", "SimSun", serif`
     g.fillText(shape, S / 2, S / 2 + 8)
   }
   const data = g.getImageData(0, 0, S, S).data

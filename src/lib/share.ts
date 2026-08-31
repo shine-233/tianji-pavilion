@@ -96,7 +96,7 @@ export function drawShareCard(spec: ShareSpec): HTMLCanvasElement {
   // 标题
   g.textAlign = 'center'
   g.fillStyle = '#ffe3a8'
-  g.font = 'bold 54px "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif'
+  g.font = '700 54px "Noto Serif SC", "Songti SC", serif'
   g.shadowColor = 'rgba(232,196,115,0.45)'
   g.shadowBlur = 24
   g.fillText(spec.title, W / 2, y)
@@ -122,7 +122,7 @@ export function drawShareCard(spec: ShareSpec): HTMLCanvasElement {
       g.lineWidth = 2
       roundRect(g, cx, y - 62, cw, 124, 14)
       g.stroke()
-      g.font = 'bold 58px "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif'
+      g.font = '700 58px "Noto Serif SC", "Songti SC", serif'
       g.fillStyle = eleColors[i % 4]!.trim()
       ;[...p].forEach((ch, k) => {
         g.fillText(ch, cx + cw / 2, y - 20 + k * 56)
@@ -135,7 +135,7 @@ export function drawShareCard(spec: ShareSpec): HTMLCanvasElement {
   if (spec.total) {
     y += 74
     g.fillStyle = '#5eead4'
-    g.font = 'bold 66px "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif'
+    g.font = '700 66px "Noto Serif SC", "Songti SC", serif'
     g.shadowColor = 'rgba(94,234,212,0.5)'
     g.shadowBlur = 20
     g.fillText(spec.total, W / 2, y)

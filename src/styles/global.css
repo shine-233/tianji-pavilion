@@ -1,42 +1,45 @@
 :root {
-  --bg: #0b0d12;
-  --bg-2: #10131c;
-  --card: #161a24;
-  --card-2: #1b2030;
-  --line: #262d40;
-  --fg: #ece9df;
-  --dim: #8b93a7;
-  --gold: #e8c473;
-  --gold-bright: #ffe3a8;
-  --teal: #5eead4;
-  --red: #f87171;
-  --amber: #fbbf24;
-  --wood: #7bc47f;
-  --fire: #ef7d57;
-  --earth: #c9a15f;
-  --metal: #d8dde6;
-  --water: #64a7e8;
-  --panel: #141824;
-  --panel-2: #10131c;
-  --panel-3: #171c29;
-  --inset: #0d1017;
-  --bar: #232a3a;
-  --acc-rgb: 232, 196, 115;
-  --acc2-rgb: 94, 234, 212;
-  --red-rgb: 248, 113, 113;
-  --on-accent: #201804;
+  /* ---- 玄夜松烟：暖黑纸底 · 骨白字 · 朱砂单点 · 降金为缀 ---- */
+  --bg: #0f0e0c;
+  --bg-2: #14120f;
+  --card: #16140f;
+  --card-2: #1a1712;
+  --line: #2b2620;
+  --fg: #e7e0d2;
+  --dim: #93897a;
+  --gold: #b98a3e;
+  --gold-bright: #d8b573;
+  --teal: #bf563c;
+  --red: #bf563c;
+  --amber: #c99a3f;
+  --wood: #8fae7c;
+  --fire: #c96f4a;
+  --earth: #b09154;
+  --metal: #c9c2ae;
+  --water: #7d97b5;
+  --panel: #14120e;
+  --panel-2: #100e0b;
+  --panel-3: #191611;
+  --inset: #0c0b09;
+  --bar: #2a251e;
+  --acc-rgb: 191, 86, 60;
+  --acc2-rgb: 185, 138, 62;
+  --red-rgb: 191, 86, 60;
+  --on-accent: #f6EFE2;
   --input-bg: var(--inset);
   --bar-bg: var(--bar);
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --topbar-bg: rgba(11, 13, 18, 0.82);
-  /* 全站通用氛围变量：辉光色 / 卡片悬停描边 / 主按钮渐变对与墨字 */
-  --glow: rgba(232, 196, 115, 0.55);
-  --card-glow: rgba(232, 196, 115, 0.45);
-  --btn-a: #e8c473;
-  --btn-b: #caa14f;
-  --btn-ink: #201804;
-  --serif: 'Noto Serif SC', 'Songti SC', SimSun, serif;
-  --cute: 'ZCOOL KuaiLe', var(--serif);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+  --topbar-bg: rgba(15, 14, 12, 0.86);
+  /* 辉光与描边大幅收敛：编辑风不需要发光 */
+  --glow: rgba(185, 138, 62, 0.16);
+  --card-glow: rgba(191, 86, 60, 0.28);
+  --btn-a: #bf563c;
+  --btn-b: #a54430;
+  --btn-ink: #f6efe2;
+  /* 字体：宋体为骨，题字加重，正文书宋 */
+  --serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --cute: 'Noto Serif SC', 'Songti SC', serif;   /* 原 KuaiLe 卡通体已废弃，令牌保留换字体 */
+  --kai: 'Kaiti SC', 'STKaiti', 'KaiTi', var(--serif);
   --par-x: 0;
   --par-y: 0;
 }
@@ -287,58 +290,60 @@ body::after {
 
 #app { position: relative; z-index: 1; }
 
-h1, h2, h3 { font-family: var(--cute); letter-spacing: 0.04em; }
-h1 { font-size: 1.7rem; color: var(--gold-bright); }
-h2 { font-size: 1.05rem; color: var(--gold); margin-bottom: 10px; }
-h2::before { content: '◆ '; font-size: 0.7em; opacity: 0.7; }
+h1, h2, h3 { font-family: var(--cute); letter-spacing: 0.02em; font-weight: 900; }
+h1 { font-size: 2.3rem; color: var(--fg); letter-spacing: 0.04em; }
+h2 { font-size: 1.3rem; color: var(--fg); font-weight: 700; margin-bottom: 14px; letter-spacing: 0.06em; }
+h2::before { content: ''; display: inline-block; width: 22px; height: 2px; background: var(--teal); margin-right: 10px; vertical-align: middle; transform: translateY(-3px); }
 a { color: var(--teal); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .page {
-  max-width: 1060px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 26px 20px 120px;
+  padding: 40px 28px 140px;
 }
 
 .card {
-  background: linear-gradient(160deg, var(--card-2), var(--card));
+  background: linear-gradient(170deg, var(--card-2), var(--card));
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px 20px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  border-radius: 4px;
+  padding: 26px 26px;
+  margin-bottom: 22px;
+  box-shadow: none;
+  transition: border-color 0.25s ease;
 }
-.card.hoverable:hover { transform: translateY(-3px); border-color: rgba(var(--acc-rgb), 0.35); }
+.card.hoverable:hover { transform: none; border-color: rgba(var(--acc-rgb), 0.5); }
 
 .sub { color: var(--dim); font-size: 0.82rem; line-height: 1.8; }
 
 button, .btn {
-  font-family: var(--cute);
-  padding: 9px 18px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: linear-gradient(140deg, var(--gold), color-mix(in srgb, var(--gold) 72%, #000));
-  color: var(--on-accent);
-  font-weight: bold;
+  font-family: var(--serif);
+  padding: 10px 22px;
+  border: 1px solid var(--btn-a);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--btn-a);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
   cursor: pointer;
-  font-size: 0.95rem;
-  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+  font-size: 0.92rem;
+  transition: background 0.22s ease, color 0.22s ease;
 }
-button:hover, .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-button:active { transform: scale(0.96); }
+button:hover, .btn:hover { background: var(--btn-a); color: var(--btn-ink); }
+button:active { background: var(--btn-b); border-color: var(--btn-b); color: var(--btn-ink); }
 button.ghost {
-  background: var(--card-2);
+  background: transparent;
   border-color: var(--line);
-  color: var(--fg);
+  color: var(--dim);
 }
-button.ghost:hover { border-color: var(--gold); color: var(--gold-bright); }
+button.ghost:hover { border-color: var(--gold); color: var(--gold-bright); background: transparent; }
 
 label { font-size: 0.8rem; color: var(--dim); display: block; margin: 10px 0 4px; }
 input, select {
   width: 100%;
   padding: 9px 11px;
-  border-radius: 9px;
+  border-radius: 2px;
   border: 1px solid var(--line);
   background: var(--input-bg);
   color: var(--fg);
@@ -348,7 +353,7 @@ input, select {
 input:focus, select:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(var(--acc-rgb), 0.15);
+  box-shadow: none;
 }
 select option { background: var(--card); color: var(--fg); }
 
@@ -367,15 +372,15 @@ th { color: var(--dim); font-weight: normal; white-space: nowrap; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .restore-btn, button.tag.pointer { cursor: pointer; border: none; font-family: inherit; }
 
-.bar { height: 9px; background: var(--bar-bg); border-radius: 5px; overflow: hidden; margin: 4px 0 8px; }
+.bar { height: 4px; background: var(--bar-bg); border-radius: 0; overflow: hidden; margin: 6px 0 10px; }
 .bar > i {
-  display: block; height: 100%; border-radius: 5px;
-  background: linear-gradient(90deg, var(--teal), var(--gold));
+  display: block; height: 100%;
+  background: var(--gold);
   transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.note { font-size: 0.74rem; color: var(--dim); line-height: 1.8; }
-.big-num { font-size: 2.6rem; font-weight: bold; color: var(--gold-bright); font-family: var(--cute); }
+.note { font-size: 0.78rem; color: var(--dim); line-height: 1.9; }
+.big-num { font-size: 3rem; font-weight: 900; color: var(--gold-bright); font-family: var(--cute); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 
 /* ---- 空态引导卡：交互前置页通用（起局/起课前说明会出现什么） ---- */
 .empty-hint { border-style: dashed; }
@@ -386,9 +391,9 @@ th { color: var(--dim); font-weight: normal; white-space: nowrap; }
 
 .tag {
   display: inline-block; padding: 2px 10px; margin: 2px;
-  border-radius: 999px; font-size: 0.75rem;
+  border-radius: 2px; font-size: 0.75rem; letter-spacing: 0.08em;
   border: 1px solid var(--line); color: var(--dim);
-  background: rgba(127, 127, 127, 0.05);
+  background: transparent;
 }
 .tag.gold { color: var(--gold-bright); border-color: rgba(var(--acc-rgb), 0.4); }
 .tag.red { color: var(--red); border-color: rgba(var(--red-rgb), 0.4); }
@@ -422,13 +427,8 @@ th { color: var(--dim); font-weight: normal; white-space: nowrap; }
 .reveal.in { opacity: 1; transform: none; }
 
 /* 光标拖尾 */
-.cursor-trail {
-  position: fixed;
-  z-index: 2000;
-  pointer-events: none;
-  font-size: 13px;
-  animation: trail-fade 0.62s ease forwards;
-}
+/* 光标拖尾：默认关闭（编辑风不需要字符飞舞），保留类名供老组件引用 */
+.cursor-trail { display: none; }
 @keyframes trail-fade {
   0% { opacity: 0.9; transform: translateY(0) scale(1) rotate(0deg); }
   100% { opacity: 0; transform: translateY(-26px) scale(0.4) rotate(160deg); }
@@ -439,9 +439,9 @@ th { color: var(--dim); font-weight: normal; white-space: nowrap; }
   position: fixed;
   z-index: -1;
   width: 130px;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, rgba(var(--acc-rgb), 0.9));
-  filter: drop-shadow(0 0 6px rgba(var(--acc-rgb), 0.8));
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--acc2-rgb), 0.55));
+  filter: none;
   pointer-events: none;
   transform: rotate(-32deg);
   animation: shoot 1.25s ease-in forwards;
@@ -467,14 +467,7 @@ th { color: var(--dim); font-weight: normal; white-space: nowrap; }
   td, th { padding: 8px 9px; }
 }
 
-.fx-spark {
-  position: fixed;
-  z-index: 2100;
-  pointer-events: none;
-  color: var(--gold-bright);
-  text-shadow: 0 0 6px rgba(var(--acc-rgb), 0.8);
-  animation: spark-fly 0.78s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
-}
+.fx-spark { display: none; }
 @keyframes spark-fly {
   from { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
   to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.3); }
@@ -508,13 +501,14 @@ th { color: var(--dim); font-weight: normal; white-space: nowrap; }
   pointer-events: none;
 }
 .toast-item {
-  background: color-mix(in srgb, var(--card) 92%, transparent);
-  border: 1px solid var(--gold);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
   color: var(--fg);
-  font-family: var(--cute);
+  font-family: var(--serif);
   font-size: 0.88rem;
   padding: 10px 18px;
-  border-radius: 12px;
+  border-radius: 2px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
   animation: toast-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   max-width: min(86vw, 420px);

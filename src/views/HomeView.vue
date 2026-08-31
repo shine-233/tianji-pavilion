@@ -170,19 +170,23 @@ function arcPath(i: number, j: number, off: number): string {
 
 <template>
   <main class="page">
-    <section class="hero card hoverable">
+    <section class="hero hoverable">
       <ParticleAltar />
       <div class="hero-left" @mouseleave="heroGlowOff">
-         <h1 ref="heroTitle" @mousemove="heroGlow">把命理摊开来<br />做成<b class="gold-t">看得见规则</b>的样子</h1>
-         <h1 class="reveal-ghost" aria-hidden="true" :style="{ '--mx': `${gx}px`, '--my': `${gy}px` }">把命理摊开来<br />做成看得见规则的样子</h1>
+        <div class="hero-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-text">子平 × 紫微 · 量化命理研究工坊</span>
+        </div>
+        <h1 ref="heroTitle" class="hero-title" @mousemove="heroGlow">把命理摊开来<br />做成<b class="gold-t">看得见规则</b>的样子</h1>
+        <h1 class="reveal-ghost" aria-hidden="true" :style="{ '--mx': `${gx}px`, '--my': `${gy}px` }">把命理摊开来<br />做成看得见规则的样子</h1>
         <p class="sub hero-sub">
           子平八字 × 紫微斗数的量化研究工程。权重公开、数据公开、连引擎算得不准的地方也公开——
           每一分都能复核，每条断语都能溯源。
         </p>
         <div class="hero-btns">
-          <button v-magnetic @click="go('/chart')">☯ 立即排盘</button>
-          <button v-magnetic="0.22" class="ghost" @click="go('/wuxing')">五 五行 3D 天穹</button>
-          <button v-magnetic="0.22" class="ghost" @click="go('/liuyao')">爻 摇一卦</button>
+          <button v-magnetic @click="go('/chart')">立 即 排 盘</button>
+          <button v-magnetic="0.22" class="ghost" @click="go('/wuxing')">五 行 天 穹</button>
+          <button v-magnetic="0.22" class="ghost" @click="go('/liuyao')">摇 一 卦</button>
         </div>
       </div>
       <div class="hero-wheel" aria-hidden="true">
@@ -273,79 +277,64 @@ function arcPath(i: number, j: number, off: number): string {
 </template>
 
 <style scoped>
-.hero { position: relative; display: flex; gap: 30px; align-items: center; padding: 34px 34px; }
+.hero { position: relative; display: flex; gap: 40px; align-items: center; padding: 44px 0 40px; background: none; border: none; box-shadow: none; margin-bottom: 36px; }
 .hero-left { flex: 1; min-width: 260px; position: relative; z-index: 1; }
-.hero h1 { font-size: 2.15rem; line-height: 1.35; margin-bottom: 14px; }
-.reveal-ghost {
-  position: absolute;
-  left: 0;
-  top: 0;
-  margin: 0;
-  pointer-events: none;
-  color: transparent;
-  background: linear-gradient(115deg, #ffe9b8, var(--gold-bright) 45%, #7ef0c8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-mask-image: radial-gradient(120px circle at var(--mx, -9999px) var(--my, -9999px), rgba(0, 0, 0, 0.95), transparent 78%);
-  mask-image: radial-gradient(120px circle at var(--mx, -9999px) var(--my, -9999px), rgba(0, 0, 0, 0.95), transparent 78%);
-}
+.hero h1 { font-size: 2.8rem; line-height: 1.3; margin-bottom: 18px; letter-spacing: 0.06em; }
+.reveal-ghost { display: none; }
 @media (pointer: coarse) { .reveal-ghost { display: none; } }
-.gold-t { color: var(--gold-bright); text-shadow: 0 0 26px rgba(var(--acc-rgb), 0.45); }
+.gold-t { color: var(--teal); font-weight: 900; }
+.hero-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.eyebrow-line { display: inline-block; width: 36px; height: 1px; background: var(--teal); }
+.eyebrow-text { font-size: 0.86rem; color: var(--teal); letter-spacing: 0.34em; font-weight: 700; }
+.hero-title { position: relative; z-index: 1; }
 .hero-sub { max-width: 470px; margin-bottom: 20px; }
 .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 
-.hero-wheel { position: relative; width: 300px; height: 320px; flex-shrink: 0; z-index: 1; }
+.hero-wheel { position: relative; width: 320px; height: 320px; flex-shrink: 0; z-index: 1; }
 .wheel-ring {
   position: absolute;
-  left: 0;
+  left: 10px;
   top: 10px;
   width: 300px;
   height: 300px;
-  inset: auto;
   border-radius: 50%;
-  border: 1px dashed rgba(var(--acc-rgb), 0.35);
-  animation: spin 40s linear infinite;
+  border: 1px solid var(--line);
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+/* 内圈再压一圈细线 */
+.wheel-ring::after {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1px dashed rgba(var(--acc2-rgb), 0.22);
+}
 .wheel-core {
-  position: absolute; left: 50%; top: 160px;
+  position: absolute; left: 50%; top: 50%;
   transform: translate(-50%, -50%);
-  font-size: 3rem;
-  filter: drop-shadow(0 0 18px rgba(var(--acc-rgb), 0.55));
-  animation: pulse 3.2s ease-in-out infinite;
+  font-size: 2.6rem; color: var(--gold-bright);
 }
-@keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.08); } }
 .orbit-ele {
   position: absolute;
-  width: 52px; height: 52px;
+  width: 46px; height: 46px;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-family: var(--cute);
-  font-size: 1.35rem;
+  font-weight: 700;
+  font-size: 1.3rem;
   cursor: pointer;
-  left: calc(150px + 108px * cos(var(--i) * 72deg - 90deg) - 26px);
-  top: calc(160px + 108px * sin(var(--i) * 72deg - 90deg) - 26px);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  border: 1px solid transparent;
+  left: calc(160px + 118px * cos(var(--i) * 72deg - 90deg) - 23px);
+  top: calc(160px + 118px * sin(var(--i) * 72deg - 90deg) - 23px);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+  background: var(--bg);
 }
-.orbit-ele.hov { transform: scale(1.28); box-shadow: 0 0 22px currentColor; z-index: 2; }
+.orbit-ele.hov { border-color: currentColor; background: var(--card-2); }
 .wheel-arrows { position: absolute; inset: 0; pointer-events: none; }
-.arc-s { fill: none; stroke: rgba(var(--acc-rgb), 0.65); stroke-width: 1.6; stroke-dasharray: 5 4; animation: dashmove 1.6s linear infinite; }
-.arc-k { fill: none; stroke: rgba(var(--red-rgb), 0.5); stroke-width: 1.2; stroke-dasharray: 3 5; animation: dashmove 2.2s linear infinite reverse; }
-@keyframes dashmove { to { stroke-dashoffset: -18; } }
+.arc-s { fill: none; stroke: rgba(var(--acc2-rgb), 0.5); stroke-width: 1; }
+.arc-k { fill: none; stroke: rgba(var(--acc-rgb), 0.35); stroke-width: 1; stroke-dasharray: 2 5; }
 
-.hero-sage {
-  position: absolute;
-  right: -6px;
-  bottom: -6px;
-  width: 78px;
-  image-rendering: pixelated;
-  animation: sage-float 4.2s ease-in-out infinite;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-}
-@keyframes sage-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
+/* 装饰小像撤下：编辑风不养吉祥物 */
+.hero-sage { display: none; }
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 26px; }
 .stat-card { padding: 16px; text-align: center; }
@@ -357,7 +346,7 @@ function arcPath(i: number, j: number, off: number): string {
 .compass-card :deep(.compass-wrap) { margin-top: 6px; }
 .quote-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding-top: 24px; overflow: hidden; }
 .jq-pos { position: absolute; right: 14px; top: 14px; width: 96px; height: 96px; }
-.q-text { font-size: 1.16rem; font-family: var(--cute); color: var(--gold-bright); line-height: 2.1; margin: 10px 0 8px; text-shadow: 0 0 20px rgba(var(--acc-rgb), 0.25); max-width: 88%; }
+.q-text { font-size: 1.3rem; font-family: var(--kai); color: var(--fg); line-height: 2.2; margin: 10px 0 8px; max-width: 88%; }
 .q-src { align-self: flex-end; }
 .q-copy { margin-top: auto; }
 
@@ -369,9 +358,9 @@ function arcPath(i: number, j: number, off: number): string {
 .tier-sub { font-size: 0.78rem; margin-left: 10px; letter-spacing: 0.05em; }
 .module-card { cursor: pointer; position: relative; display: block; color: var(--fg); }
 .module-card:hover { text-decoration: none; }
-.m-glyph { font-size: 1.7rem; margin-bottom: 8px; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.module-card:hover .m-glyph { transform: scale(1.25) rotate(-8deg); }
-.m-title { font-family: var(--cute); color: var(--gold-bright); font-size: 1.08rem; margin-bottom: 7px; }
+.m-glyph { font-size: 1.6rem; margin-bottom: 10px; color: var(--gold); font-family: var(--cute); font-weight: 900; }
+.module-card:hover .m-glyph { color: var(--teal); }
+.m-title { font-family: var(--cute); color: var(--gold-bright); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.12em; margin-bottom: 8px; }
 .m-go { position: absolute; right: 16px; bottom: 12px; color: var(--teal); font-size: 0.78rem; opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease; transform: translateX(-6px); }
 .module-card:hover .m-go { opacity: 1; transform: none; }
 .module-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }

@@ -1,5 +1,7 @@
 import { createApp } from 'vue'
-import '@fontsource/zcool-kuaile'
+import '@fontsource/noto-serif-sc/400.css'
+import '@fontsource/noto-serif-sc/700.css'
+import '@fontsource/noto-serif-sc/900.css'
 import './styles/global.css'
 import './styles/tokens.css'
 import App from './App.vue'
