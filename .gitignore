@@ -1,9 +1,0 @@
-node_modules
-dist
-*.local
-.DS_Store
-
-smoke.json
-smoke-err.txt
-shots-log.txt
-.mimosa/
